@@ -144,7 +144,7 @@ jobs:
             echo "artifact=${GITHUB_REPOSITORY##*/}-PR$PR_NUMBER-$short" >> "$GITHUB_OUTPUT"
             echo "BUILD_LABEL=PR $PR_NUMBER, $short" >> "$GITHUB_ENV"
           else
-            echo "artifact=${GITHUB_REPOSITORY##*/}-$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+            echo "artifact=ps5-native-app-boilerplate-$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Lint source and metadata
