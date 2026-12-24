@@ -58,7 +58,7 @@ and ZIP, and uploads it as an artifact on every push. Update
 `assets/ps5-guard.elf` from a new PS5-Guard release and push to rebuild.
 
 App identity: `PPSA99201`, content ID `UP9000-PPSA99201_00-PS5GUARD00000000`,
-name `PS5 Guard`, content version `1.000.020` (`sce_sys/param.json`).
+name `PS5 Guard`, content version `1.000.030` (`sce_sys/param.json`).
 
 ## Notes and limits
 
