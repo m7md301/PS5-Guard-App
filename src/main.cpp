@@ -30,6 +30,7 @@
 #include <unistd.h>
 
 extern "C" int sceSystemServiceLaunchWebBrowser(const char *uri, void *param);
+extern "C" int sceUserServiceInitialize(void *params);
 
 namespace
 {
@@ -292,6 +293,7 @@ void draw_scene(Canvas &canvas) noexcept
 
 int main()
 {
+    (void)sceUserServiceInitialize(nullptr);
     int port = find_guard();
     if (port < 0)
     {
