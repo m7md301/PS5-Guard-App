@@ -2,23 +2,16 @@
   "ageLevel": {
     "default": 0
   },
-  "applicationCategoryType": 0,
+  "applicationCategoryType": 65536,
   "applicationDrmType": "free",
   "attribute": 1644167168,
   "attribute2": 0,
   "attribute3": 1048576,
   "conceptId": "99201",
-  "contentBadgeType": 1,
+  "contentBadgeType": 2,
   "contentId": "UP9000-PPSA99201_00-PS5GUARD00000000",
-  "contentVersion": "1.000.040",
+  "contentVersion": "1.000.050",
   "downloadDataSize": 256,
-  "gameIntent": {
-    "permittedIntents": [
-      {
-        "intentType": "launchActivity"
-      }
-    ]
-  },
   "localizedParameters": {
     "defaultLanguage": "en-US",
     "en-US": {

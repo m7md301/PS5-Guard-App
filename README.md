@@ -27,7 +27,7 @@ time under `assets/ps5-guard.elf`.
   kstuff / OnionHEN / etaHEN chain on FW 13.60).
 - `ShadowMountPlus` (or another title loader) that registers folders from
   `/data/homebrew`.
-- PS5 Guard v1.0.1 or newer (bundled; `/?key=` one-click login).
+- PS5 Guard v1.0.2 or newer (bundled; `/?key=` one-click login).
 
 ## Install
 
@@ -58,7 +58,9 @@ and ZIP, and uploads it as an artifact on every push. Update
 `assets/ps5-guard.elf` from a new PS5-Guard release and push to rebuild.
 
 App identity: `PPSA99201`, content ID `UP9000-PPSA99201_00-PS5GUARD00000000`,
-name `PS5 Guard`, content version `1.000.040` (`sce_sys/param.json`).
+name `PS5 Guard`, content version `1.000.050` (`sce_sys/param.json`).
+The title is a media-area app (`applicationCategoryType` `65536`, `contentBadgeType` 2), so
+the tile lists under Media on the home screen.
 
 ## Notes and limits
 
