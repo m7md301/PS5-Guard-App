@@ -10,7 +10,7 @@
   "conceptId": "99201",
   "contentBadgeType": 2,
   "contentId": "UP9000-PPSA99201_00-PS5GUARD00000000",
-  "contentVersion": "1.000.050",
+  "contentVersion": "1.000.051",
   "downloadDataSize": 256,
   "localizedParameters": {
     "defaultLanguage": "en-US",
@@ -27,5 +27,6 @@
   "requiredSystemSoftwareVersion": "0x0000000000000000",
   "sdkVersion": "0x0000000000000000",
   "titleId": "PPSA99201",
-  "versionFileUri": ""
+  "versionFileUri": "",
+  "deeplinkUri": "http://127.0.0.1:8081/"
 }
