@@ -1,6 +1,6 @@
 # PS5 Guard — Home Screen Tile
 
-A tiny **Media-tab tile** (`PPSA99201`) that opens the PS5 Guard dashboard in the
+A tiny **Media-tab tile** (`PPSA99362`) that opens the PS5 Guard dashboard in the
 console's web browser. The tile is a deeplink: tapping **PS5 Guard** does not run an
 app — the system opens the built-in browser straight at
 `http://127.0.0.1:8081/`, so there is no black screen and no app sandbox.
@@ -36,8 +36,8 @@ port from `guard.ini` (default `8081`).
 
 ## Install
 
-1. Download `PPSA99201.zip` from the release page and extract it so that
-   `/data/homebrew/PPSA99201/` contains `eboot.bin` and `sce_sys/` (with
+1. Download `PPSA99362.zip` from the release page and extract it so that
+   `/data/homebrew/PPSA99362/` contains `eboot.bin` and `sce_sys/` (with
    `param.json` and `icon0.png`).
 2. Let ShadowMount+ rescan (it rescans while you are on the home screen; a reboot
    also works).
@@ -67,10 +67,19 @@ ShadowMount to re-register it (or reboot) — it now shows up under **Media** an
 opens the browser directly. Your Guard data and settings in `/data/ps5guard` are
 not touched.
 
+### Title ID change: `PPSA99201` → `PPSA99362` (1.000.053)
+
+`PPSA99201` turned out to be used by another PS5 homebrew project (the Orbitals
+PS5-Port). Starting with 1.000.053 the tile identity is `PPSA99362`
+(content ID `UP9000-PPSA99362_00-PS5GUARD00000000`). That makes it a new tile:
+install the new `PPSA99362` folder and delete the old `PPSA99201` tile/folder once.
+Nothing else changes — same deeplink `http://127.0.0.1:8081/` and the same Guard
+data directory.
+
 ## Build
 
 ```sh
-make            # fetch pinned public SDK/runtime deps, build, package dist/PPSA99201(.zip)
+make            # fetch pinned public SDK/runtime deps, build, package dist/PPSA99362(.zip)
 make test       # host tests
 make assets-check
 ```
@@ -79,8 +88,8 @@ CI (`.github/workflows/tooling.yml`) runs lint, host tests, builds the title fol
 and ZIP, and publishes the release for the version in `sce_sys/param.json`.
 Update `assets/ps5-guard.elf` from a new PS5-Guard release and push to rebuild.
 
-App identity: `PPSA99201`, content ID `UP9000-PPSA99201_00-PS5GUARD00000000`,
-name `PS5 Guard`, content version `1.000.052` (`sce_sys/param.json`).
+App identity: `PPSA99362`, content ID `UP9000-PPSA99362_00-PS5GUARD00000000`,
+name `PS5 Guard`, content version `1.000.053` (`sce_sys/param.json`).
 
 ## Notes and limits
 
