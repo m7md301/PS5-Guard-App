@@ -80,7 +80,7 @@ and ZIP, and publishes the release for the version in `sce_sys/param.json`.
 Update `assets/ps5-guard.elf` from a new PS5-Guard release and push to rebuild.
 
 App identity: `PPSA99201`, content ID `UP9000-PPSA99201_00-PS5GUARD00000000`,
-name `PS5 Guard`, content version `1.000.051` (`sce_sys/param.json`).
+name `PS5 Guard`, content version `1.000.052` (`sce_sys/param.json`).
 
 ## Notes and limits
 
