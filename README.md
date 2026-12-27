@@ -1,9 +1,11 @@
 # PS5 Guard — Home Screen Tile
 
-A tiny **Media-tab tile** (`PPSA99362`) that opens the PS5 Guard dashboard in the
-console's web browser. The tile is a deeplink: tapping **PS5 Guard** does not run an
-app — the system opens the built-in browser straight at
-`http://127.0.0.1:8081/`, so there is no black screen and no app sandbox.
+A tiny **Media-tab tile** (`PPSA99362`) for PS5 Guard. Tapping **PS5 Guard** runs a
+small native launcher: it looks for a running Guard API on `127.0.0.1:8080..8089`;
+otherwise it streams the bundled Guard payload (`assets/ps5-guard.elf`) to the
+payload loader on `127.0.0.1:9021`, waits until the API answers, then opens the
+PS5 browser on the dashboard. No separate payload install or autoload entry is
+needed — the payload loader (elfldr, part of every jailbroken setup) is enough.
 
 It is built on the public
 [ps5-native-app-boilerplate](https://github.com/BlackBearRevived/ps5-native-app-boilerplate)
@@ -13,26 +15,25 @@ as well. The Guard payload itself lives in
 
 ## How it works
 
-`sce_sys/param.json` carries three fields that decide everything:
+`sce_sys/param.json` carries two fields for the shelf and the version:
 
 | Field | Value | Effect |
 | --- | --- | --- |
 | `applicationCategoryType` | `65536` | The tile is listed in the **Media** tab (وسائط), not Games |
 | `contentBadgeType` | `2` | The "Other" app badge that goes with a media tile |
-| `deeplinkUri` | `http://127.0.0.1:8081/` | What the tile opens: the console browser at the Guard dashboard |
 
-When `deeplinkUri` is present the console opens the browser instead of running
-`eboot.bin`. The payload is **not** started by the tile — run PS5 Guard through
-Payload Manager's autoload (or any payload loader) so its API is listening on the
-port from `guard.ini` (default `8081`).
+There is no `deeplinkUri`: the tile runs `eboot.bin` (the launcher), which starts
+the bundled payload if needed and then opens the browser on the port from
+`/data/ps5guard/guard.ini` (default `8081`).
 
 ## Requirements
 
 - A jailbroken PS5 (FW 13.60) with a loader that registers folders from
   `/data/homebrew` (ShadowMountPlus or similar).
-- PS5 Guard payload installed and running (e.g. added to pldmgr autoload). It
-  listens on `127.0.0.1:8081` by default; if you changed `port` in
-  `/data/ps5guard/guard.ini`, use that port in `deeplinkUri` too.
+- A PS5 Guard payload loader on `127.0.0.1:9021` (elfldr, as in OnionHEN / etaHEN).
+  The tile sends the bundled payload to it when no Guard API answers. If you
+also want Guard to watch from boot, keep it in Payload Manager's autoload; the
+tile still reuses the running API.
 
 ## Install
 
@@ -41,31 +42,28 @@ port from `guard.ini` (default `8081`).
    `param.json` and `icon0.png`).
 2. Let ShadowMount+ rescan (it rescans while you are on the home screen; a reboot
    also works).
-3. The **PS5 Guard** tile appears in the **Media** tab. Tap it — the browser opens
-   the Guard dashboard.
+3. The **PS5 Guard** tile appears in the **Media** tab. Tap it — the launcher
+   starts the bundled Guard payload if it is not running, then opens the browser
+   on the dashboard (it can take a few seconds; a black screen shows meanwhile).
 
-First time in the browser you may be asked for the API key: it is the `api_key`
-in `/data/ps5guard/guard.ini`. Enter it once; the session cookie is kept by the
-PS5 browser.
+The launcher reads the API key from `/data/ps5guard/guard.ini` when the sandbox
+lets it read that file and adds the one-tap `?key=` login to the URL. If the
+browser asks for the key anyway, it is the `api_key` in that file; the session
+cookie is kept by the PS5 browser.
 
-**One-tap login (optional):** append your own key to the deeplink in
-`sce_sys/param.json`:
+**No loader on 9021?** The launcher draws a status screen with the URL to open
+and what is missing; nothing breaks. (Tapping the tile cannot start the payload
+without a payload loader.)
 
-```json
-"deeplinkUri": "http://127.0.0.1:8081/?key=YOUR_API_KEY"
-```
+### Upgrading from the deeplink releases (1.000.051–1.000.055)
 
-After editing the deeplink or the category, delete the tile on the console
-(Options → Delete) and let ShadowMount re-register it — the home screen keeps a
-tile's category and deeplink from its first registration.
-
-### Upgrading from the older app release (1.000.040 / 1.000.050)
-
-Older releases ran a native app that started the payload itself. If your tile is
-still under **Games**, delete that tile once (Options → Delete), wait for
-ShadowMount to re-register it (or reboot) — it now shows up under **Media** and
-opens the browser directly. Your Guard data and settings in `/data/ps5guard` are
-not touched.
+1.000.056 switches back to the launcher: the tile runs its `eboot.bin`, starts the
+bundled payload through the loader on 9021 when needed, then opens the browser.
+That removes the need to install/autoload the payload separately; a payload that
+is already running is reused. The Media tab fields stay the same. Delete the old
+`PPSA99362` tile once (Options → Delete) and let ShadowMount re-register it so the
+new `param.json` (no `deeplinkUri`) is picked up. Guard data in `/data/ps5guard`
+is not touched.
 
 ### Title ID change: `PPSA99201` → `PPSA99362` (1.000.053)
 
@@ -73,8 +71,7 @@ not touched.
 PS5-Port). Starting with 1.000.053 the tile identity is `PPSA99362`
 (content ID `UP9000-PPSA99362_00-PS5GUARD00000000`). That makes it a new tile:
 install the new `PPSA99362` folder and delete the old `PPSA99201` tile/folder once.
-Nothing else changes — same deeplink `http://127.0.0.1:8081/` and the same Guard
-data directory.
+Nothing else changes — same Guard data directory and dashboard port.
 
 ## Build
 
@@ -89,7 +86,7 @@ and ZIP, and publishes the release for the version in `sce_sys/param.json`.
 Update `assets/ps5-guard.elf` from a new PS5-Guard release and push to rebuild.
 
 App identity: `PPSA99362`, content ID `UP9000-PPSA99362_00-PS5GUARD00000000`,
-name `PS5 Guard`, content version `1.000.055` (`sce_sys/param.json`).
+name `PS5 Guard`, content version `1.000.056` (`sce_sys/param.json`).
 
 ## Notes and limits
 
