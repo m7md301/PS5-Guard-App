@@ -55,6 +55,11 @@ cookie is kept by the PS5 browser.
 and what is missing; nothing breaks. (Tapping the tile cannot start the payload
 without a payload loader.)
 
+### 1.000.060
+
+Bundles PS5 Guard **v1.1.6** in `assets/ps5-guard.elf`: the bulletin now has 44 jokes
+per language, four of them introducing Brother Eye (plus v1.1.5's report JSON fix).
+
 ### 1.000.059
 
 Bundles PS5 Guard **v1.1.5** in `assets/ps5-guard.elf`: the findings' evidence list
@@ -103,7 +108,7 @@ and ZIP, and publishes the release for the version in `sce_sys/param.json`.
 Update `assets/ps5-guard.elf` from a new PS5-Guard release and push to rebuild.
 
 App identity: `PPSA99362`, content ID `UP9000-PPSA99362_00-PS5GUARD00000000`,
-name `PS5 Guard`, content version `1.000.059` (`sce_sys/param.json`).
+name `PS5 Guard`, content version `1.000.060` (`sce_sys/param.json`).
 
 ## Notes and limits
 
