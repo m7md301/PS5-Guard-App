@@ -55,6 +55,12 @@ cookie is kept by the PS5 browser.
 and what is missing; nothing breaks. (Tapping the tile cannot start the payload
 without a payload loader.)
 
+### 1.000.057
+
+Bundles PS5 Guard **v1.1.3** (40 bulletin jokes per language, four new Claude ones) in
+`assets/ps5-guard.elf`. 1.000.056 already launches the bundled payload through the
+loader on 9021, so this is an in-place update — no deeplink or tile identity change.
+
 ### Upgrading from the deeplink releases (1.000.051–1.000.055)
 
 1.000.056 switches back to the launcher: the tile runs its `eboot.bin`, starts the
@@ -86,7 +92,7 @@ and ZIP, and publishes the release for the version in `sce_sys/param.json`.
 Update `assets/ps5-guard.elf` from a new PS5-Guard release and push to rebuild.
 
 App identity: `PPSA99362`, content ID `UP9000-PPSA99362_00-PS5GUARD00000000`,
-name `PS5 Guard`, content version `1.000.056` (`sce_sys/param.json`).
+name `PS5 Guard`, content version `1.000.057` (`sce_sys/param.json`).
 
 ## Notes and limits
 
